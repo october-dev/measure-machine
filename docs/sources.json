@@ -1,0 +1,82 @@
+{
+  "version": "0.1.0",
+  "categories": [
+    { "id": "obd_diagnostics", "label": "OBD-II & UDS diagnostics", "hint": "DTCs, freeze frames, readiness monitors, live PID snapshots" },
+    { "id": "raw_can_bus", "label": "Raw CAN / CAN-FD bus logs", "hint": "Decoded or raw CAN frames (.csv, .jsonl, .asc, .blf, .mf4, .trc, .log)" },
+    { "id": "decoded_controls", "label": "Decoded driving & control signals", "hint": "Steering angle, brake, throttle, wheel speeds, indicators via opendbc or OEM DBC" },
+    { "id": "j1939_heavy", "label": "Heavy equipment & J1939 / ISOBUS", "hint": "Trucks, cranes, excavators, generators: PGNs, DM1/DM2 faults, hydraulics, LMI, hours" },
+    { "id": "aftermarket_ecu", "label": "Motorsport & aftermarket ECU logs", "hint": "TunerStudio .ini/.msl, Haltech, Link, ECUMaster, MoTeC, AiM lap & engine logs" },
+    { "id": "paired_video", "label": "Telemetry-paired video", "hint": "Road, cab, boom, or site video UTC-synced with CAN/OBD/J1939 bus data" },
+    { "id": "fault_episodes", "label": "Fault-to-fix repair episodes", "hint": "Fault codes + bus capture paired with technician diagnosis, work order, parts, and outcome" },
+    { "id": "operator_trajectories", "label": "Operator trajectories", "hint": "Perception-action-outcome sequences from skilled drivers, crane or excavator operators" },
+    { "id": "agent_audit_logs", "label": "Agent session & audit logs", "hint": "car-use audit.jsonl hash chains, CarsBench runs, MCP tool transcripts" },
+    { "id": "provenance_manifests", "label": "Signed provenance manifests", "hint": "Ed25519 chunk-hashed car-use manifests and hardware-attested recordings" },
+    { "id": "fleet_telematics", "label": "Fleet & site telematics exports", "hint": "Samsara, Geotab, Motive, Cat VisionLink, Komtrax, LiDAT, JD Ops Center exports" },
+    { "id": "consent_compliance", "label": "Consent & privacy records", "hint": "Per-purpose owner consent ledger, VIN de-identification, face/plate redaction logs" }
+  ],
+  "connector_groups": {
+    "automotive_fleets": [
+      "Samsara",
+      "Geotab",
+      "Motive (KeepTruckin)",
+      "Verizon Connect",
+      "Fleetio",
+      "Smartcar",
+      "Tesla Fleet API",
+      "High Mobility"
+    ],
+    "heavy_equipment_oem": [
+      "Cat VisionLink",
+      "John Deere Operations Center",
+      "Komatsu Komtrax",
+      "Volvo CareTrack",
+      "Liebherr LiDAT",
+      "JCB LiveLink",
+      "Hitachi ConSite",
+      "Trimble Earthworks"
+    ],
+    "repair_and_work_orders": [
+      "Tekmetric",
+      "Shopmonkey",
+      "Mitchell 1",
+      "Shop-Ware",
+      "AutoLeap",
+      "ServiceTitan",
+      "UpKeep / Fiix CMMS"
+    ],
+    "can_and_motorsport_loggers": [
+      "car-use (Pi / CLI)",
+      "comma.ai panda / openpilot",
+      "CSS Electronics CANedge / CLX000",
+      "Vector CANoe / CANalyzer",
+      "PEAK PCAN-Explorer",
+      "TunerStudio / MegaLogViewer",
+      "MoTeC i2",
+      "AiM Race Studio",
+      "Haltech / Link / ECUMaster"
+    ],
+    "dashcam_and_site_video": [
+      "Samsara AI Dashcam",
+      "Motive AI Dashcam",
+      "Lytx DriveCam",
+      "Viofo / BlackVue / GoPro",
+      "Site / Boom IP Cameras (RTSP)"
+    ],
+    "cloud_storage_and_warehouses": [
+      "Cloudflare R2",
+      "AWS S3",
+      "Google Cloud Storage",
+      "Convex",
+      "ClickHouse",
+      "TimescaleDB / Postgres",
+      "BigQuery / Snowflake"
+    ]
+  },
+  "file_signatures": {
+    "can_log_exts": [".asc", ".blf", ".mf4", ".mdf", ".trc", ".candump", ".dbc"],
+    "ecu_log_exts": [".msl", ".mlg", ".ini", ".ld", ".ldx", ".xrk", ".drk", ".hlg", ".llgx"],
+    "tabular_exts": [".csv", ".tsv", ".jsonl", ".ndjson", ".parquet", ".json"],
+    "video_exts": [".mp4", ".mov", ".mkv", ".avi", ".webm", ".ts", ".m4v"],
+    "archive_exts": [".zip", ".tar", ".gz", ".tgz", ".zst"]
+  }
+}
